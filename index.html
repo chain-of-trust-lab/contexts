@@ -12,12 +12,12 @@
     Through Verifiable Identity Chains and Impersonation Prevention" (TU Berlin).</p>
   <section class="term">
     <h2 id="role-v1">RoleCredential v1</h2>
-    <p>Grants an actor (person, stage or service) one role in the pipeline of one repository.</p>
+    <p>Grants an actor one role in the pipeline of one repository. The actor is a person, a stage or a service.</p>
     <dl>
       <dt>Context</dt>
       <dd><a href="role/v1.jsonld"><code>https://chain-of-trust-lab.github.io/contexts/role/v1.jsonld</code></a></dd>
       <dt>Vocabulary</dt>
-      <dd><a href="role/v1">Role vocabulary v1</a>: the meaning of each term, the actor types and the possible
+      <dd><a href="role/v1">Role vocabulary v1</a> gives the meaning of each term, the actor types and the possible
         roles.</dd>
       <dt>JSON Schema</dt>
       <dd><a href="role/v1.schema.json"><code>https://chain-of-trust-lab.github.io/contexts/role/v1.schema.json</code></a>
@@ -28,14 +28,14 @@
   </section>
   <section class="term">
     <h2 id="provenance-v1">ProvenanceCredential v1</h2>
-    <p>Records one pipeline step done to one artifact (a commit, a package or an image), linked to the run's
-      previous credential.</p>
+    <p>Records one pipeline step done to one artifact, which is a commit, a package or an image. It links to the
+      run's previous credential.</p>
     <dl>
       <dt>Context</dt>
       <dd><a href="provenance/v1.jsonld"><code>https://chain-of-trust-lab.github.io/contexts/provenance/v1.jsonld</code></a></dd>
       <dt>Vocabulary</dt>
-      <dd><a href="provenance/v1">Provenance vocabulary v1</a>: the nine step types, their issuer roles, artifact
-        types and fields.</dd>
+      <dd><a href="provenance/v1">Provenance vocabulary v1</a> lists the nine step types with their issuer roles,
+        artifact types and fields.</dd>
       <dt>JSON Schema</dt>
       <dd><a href="provenance/v1.schema.json"><code>https://chain-of-trust-lab.github.io/contexts/provenance/v1.schema.json</code></a>
         checks a credential, including the fields that belong to its step type.</dd>
@@ -54,7 +54,7 @@
     </thead>
     <tbody>
       <tr><td>Says</td><td>who may act</td><td>what was done to an artifact</td></tr>
-      <tr><td>Subject</td><td>an actor (person, stage or service)</td><td>an artifact, by digest</td></tr>
+      <tr><td>Subject</td><td>an actor, which is a person, a stage or a service</td><td>an artifact, by digest</td></tr>
       <tr><td>Issuer</td><td>the organization</td><td>the actor that did the step</td></tr>
       <tr><td>Example</td><td>the build agent is a Builder for <code>rest-api</code></td>
         <td>package <code>sha256:…</code> was built from commit <code>32f6217…</code></td></tr>
@@ -63,11 +63,11 @@
   </div>
   <h2 id="examples">End-to-end example</h2>
   <p><a href="https://github.com/chain-of-trust-lab/contexts/tree/main/examples">One consistent scenario</a> for
-    <code>chain-of-trust-lab/rest-api</code>: the organization gives seven agents their
-    <a href="https://github.com/chain-of-trust-lab/contexts/tree/main/examples/role">role credentials</a>, then one
-    pipeline run issues the nine
-    <a href="https://github.com/chain-of-trust-lab/contexts/tree/main/examples/provenance">provenance credentials</a>
-    of one commit, each by the agent that holds the step's role. The data is made up but fits together, and every
-    credential is signed, with example keys that are not on any ledger.</p>
+    <code>chain-of-trust-lab/rest-api</code>. The organization gives seven agents their
+    <a href="https://github.com/chain-of-trust-lab/contexts/tree/main/examples/role">role credentials</a>. Then one
+    pipeline run of one commit issues the nine
+    <a href="https://github.com/chain-of-trust-lab/contexts/tree/main/examples/provenance">provenance credentials</a>,
+    each from the agent that holds the step's role. The data is made up but consistent. Every credential is signed
+    with example keys that are on no ledger.</p>
 </body>
 </html>

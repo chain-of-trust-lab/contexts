@@ -106,13 +106,13 @@
         "@id": "v:name",
         "@type": "rdf:Property",
         "rdfs:label": "name",
-        "rdfs:comment": "The artifact's name: a repository URL, a Maven purl or an image reference."
+        "rdfs:comment": "The artifact's name. It is a repository URL, a Maven purl or an image reference."
       },
       {
         "@id": "v:digest",
         "@type": "rdf:Property",
         "rdfs:label": "digest",
-        "rdfs:comment": "The artifact's digest: sha1:<hex> for a commit, sha256:<hex> otherwise. It matches the artifact's id."
+        "rdfs:comment": "The artifact's digest. It is sha1:<hex> for a commit and sha256:<hex> for the other artifacts. It matches the artifact's id."
       },
       {
         "@id": "v:location",
@@ -130,7 +130,7 @@
         "@id": "v:inputs",
         "@type": "rdf:Property",
         "rdfs:label": "inputs",
-        "rdfs:comment": "The artifacts the subject was built from: the commit of a package, the package of an image."
+        "rdfs:comment": "The artifacts the subject was built from. A package's input is its commit, and an image's input is its package."
       },
       {
         "@id": "v:previousCredential",
@@ -143,7 +143,7 @@
         "@id": "v:credentialDigest",
         "@type": "rdf:Property",
         "rdfs:label": "credential digest",
-        "rdfs:comment": "sha256 of the RFC 8785 (JCS) canonical JSON of the previous signed credential, proof included."
+        "rdfs:comment": "sha256 of the RFC 8785 JCS canonical JSON of the previous signed credential, including its proof."
       },
       {
         "@id": "v:pipelineRun",
@@ -199,7 +199,7 @@
         "@id": "v:reportDigest",
         "@type": "rdf:Property",
         "rdfs:label": "report digest",
-        "rdfs:comment": "sha256 of the test report: the unit tests for a package build, the test step's own report otherwise."
+        "rdfs:comment": "sha256 of the test report. It is the unit-test report for a package build and the test step's own report otherwise."
       },
       {
         "@id": "v:registry",
@@ -238,11 +238,11 @@
 <body>
   <h1>Provenance vocabulary v1</h1>
   <p>Terms of the <a href="v1.jsonld">ProvenanceCredential v1 context</a>. Credentials are checked with the
-    <a href="v1.schema.json">ProvenanceCredential v1 JSON Schema</a>; there are
+    <a href="v1.schema.json">ProvenanceCredential v1 JSON Schema</a>. The repository has
     <a href="https://github.com/chain-of-trust-lab/contexts/tree/main/provenance/examples">signed examples</a> of each
     type.</p>
   <p>A <a href="../role/v1">role credential</a> says who may act. A provenance credential says what was done to an
-    artifact: its subject is the artifact, its issuer the agent of the actor that did the step.</p>
+    artifact. Its subject is the artifact, and its issuer is the agent of the actor that did the step.</p>
 
   <section class="term">
     <h2 id="ProvenanceCredential">ProvenanceCredential</h2>
@@ -251,7 +251,7 @@
       It is signed with <code>Ed25519Signature2018</code> by the issuer's <code>did:sov</code> DID and sent to the
       project agent, which holds the run's chain.</p>
     <p>The subject's fields <code>id</code>, <code>type</code>, <code>name</code>, <code>digest</code>,
-      <code>step</code> and <code>pipelineRun</code> are always present; the table gives the rest.</p>
+      <code>step</code> and <code>pipelineRun</code> are always present. The table below gives the rest.</p>
   </section>
 
   <h2>Step types</h2>
@@ -264,17 +264,17 @@
     </thead>
     <tbody>
       <tr><td id="SourceCommittedCredential"><code>SourceCommittedCredential</code></td><td><code>commit</code></td>
-        <td>Authorized Maintainer</td><td>SourceRevision</td><td>none; no <code>previousCredential</code></td></tr>
+        <td>Authorized Maintainer</td><td>SourceRevision</td><td>None, and no <code>previousCredential</code></td></tr>
       <tr><td id="PackageBuiltCredential"><code>PackageBuiltCredential</code></td><td><code>build-package</code></td>
-        <td>Builder</td><td>Package</td><td><code>inputs</code> (the commit), <code>sbomDigest</code>,
-        <code>reportDigest</code> (unit tests)</td></tr>
+        <td>Builder</td><td>Package</td><td><code>inputs</code> with the commit, <code>sbomDigest</code>,
+        <code>reportDigest</code> of the unit tests</td></tr>
       <tr><td id="PackageTestedCredential"><code>PackageTestedCredential</code></td><td><code>test-package</code></td>
         <td>Tester</td><td>Package</td><td><code>result</code>, <code>reportDigest</code></td></tr>
       <tr><td id="PackagePublishedCredential"><code>PackagePublishedCredential</code></td>
         <td><code>deliver-package</code></td><td>Publisher</td><td>Package</td>
         <td><code>location</code>, <code>registry</code></td></tr>
       <tr><td id="ImageBuiltCredential"><code>ImageBuiltCredential</code></td><td><code>build-image</code></td>
-        <td>Builder</td><td>DeployableImage</td><td><code>inputs</code> (the package)</td></tr>
+        <td>Builder</td><td>DeployableImage</td><td><code>inputs</code> with the package</td></tr>
       <tr><td id="ImageTestedCredential"><code>ImageTestedCredential</code></td><td><code>test-image</code></td>
         <td>Tester</td><td>DeployableImage</td><td><code>result</code>, <code>reportDigest</code></td></tr>
       <tr><td id="ImagePublishedCredential"><code>ImagePublishedCredential</code></td><td><code>deliver-image</code></td>
@@ -291,28 +291,28 @@
   <p>The value of <code>credentialSubject.type</code> and of each <code>inputs</code> item's <code>type</code>.</p>
   <dl>
     <dt id="SourceRevision"><code>SourceRevision</code></dt>
-    <dd>A git commit. <code>id</code> is <code>urn:git:sha1:&lt;commit&gt;</code>, <code>digest</code>
-      <code>sha1:&lt;commit&gt;</code>, <code>name</code> the repository URL.</dd>
+    <dd>A git commit. Its <code>id</code> is <code>urn:git:sha1:&lt;commit&gt;</code>, its <code>digest</code> is
+      <code>sha1:&lt;commit&gt;</code>, and its <code>name</code> is the repository URL.</dd>
     <dt id="Package"><code>Package</code></dt>
-    <dd>A built package. <code>id</code> is <code>urn:sha256:&lt;digest&gt;</code>, <code>digest</code>
-      <code>sha256:&lt;digest&gt;</code>, <code>name</code> its Maven purl.</dd>
+    <dd>A built package. Its <code>id</code> is <code>urn:sha256:&lt;digest&gt;</code>, its <code>digest</code> is
+      <code>sha256:&lt;digest&gt;</code>, and its <code>name</code> is its Maven purl.</dd>
     <dt id="DeployableImage"><code>DeployableImage</code></dt>
-    <dd>A container image. <code>id</code> is <code>urn:sha256:&lt;digest&gt;</code>, <code>digest</code>
-      <code>sha256:&lt;digest&gt;</code>, <code>name</code> its image reference.</dd>
+    <dd>A container image. Its <code>id</code> is <code>urn:sha256:&lt;digest&gt;</code>, its <code>digest</code> is
+      <code>sha256:&lt;digest&gt;</code>, and its <code>name</code> is its image reference.</dd>
   </dl>
 
   <h2>Artifact properties</h2>
   <dl>
     <dt id="name"><code>name</code></dt>
-    <dd>The artifact's name: a repository URL, a Maven purl or an image reference.</dd>
+    <dd>The artifact's name. It is a repository URL, a Maven purl or an image reference.</dd>
     <dt id="digest"><code>digest</code></dt>
-    <dd>The artifact's digest: <code>sha1:&lt;hex&gt;</code> for a commit, <code>sha256:&lt;hex&gt;</code>
-      otherwise. It must match the artifact's <code>id</code>.</dd>
+    <dd>The artifact's digest. It is <code>sha1:&lt;hex&gt;</code> for a commit and <code>sha256:&lt;hex&gt;</code>
+      for the other artifacts. It must match the artifact's <code>id</code>.</dd>
     <dt id="location"><code>location</code></dt>
     <dd>Where a publish step put the artifact.</dd>
     <dt id="inputs"><code>inputs</code></dt>
     <dd>The artifacts the subject was built from, each with <code>id</code>, <code>type</code>, <code>name</code>
-      and <code>digest</code>: the commit of a package, the package of an image.</dd>
+      and <code>digest</code>. A package's input is its commit, and an image's input is its package.</dd>
   </dl>
 
   <h2>Run properties</h2>
@@ -320,11 +320,11 @@
     <dt id="step"><code>step</code></dt>
     <dd>The name of the pipeline step, as in the table above.</dd>
     <dt id="previousCredential"><code>previousCredential</code></dt>
-    <dd>The run's previous provenance credential: its <code>id</code> and <code>credentialDigest</code>. Absent only
-      on <code>SourceCommittedCredential</code>.</dd>
+    <dd>The run's previous provenance credential, given by its <code>id</code> and <code>credentialDigest</code>. Only
+      <code>SourceCommittedCredential</code> has none.</dd>
     <dt id="credentialDigest"><code>credentialDigest</code></dt>
     <dd><code>sha256:</code> followed by the sha256 of the <a href="https://www.rfc-editor.org/rfc/rfc8785">RFC 8785</a>
-      (JCS) canonical JSON of the previous signed credential, proof included.</dd>
+      JCS canonical JSON of the previous signed credential, including its proof.</dd>
     <dt id="pipelineRun"><code>pipelineRun</code></dt>
     <dd>The run attempt that did the step. <code>id</code> is the attempt's URL,
       <code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/actions/runs/&lt;runId&gt;/attempts/&lt;runAttempt&gt;</code>.</dd>
@@ -348,9 +348,9 @@
     <dt id="result"><code>result</code></dt>
     <dd>The outcome of a test step: <code id="Passed">Passed</code> or <code id="Failed">Failed</code>.</dd>
     <dt id="reportDigest"><code>reportDigest</code></dt>
-    <dd><code>sha256:&lt;hex&gt;</code> of the test report: the unit-test report for
-      <code>PackageBuiltCredential</code>, whose step compiles, runs the unit tests and packages; the step's own report
-      for the tested credentials.</dd>
+    <dd><code>sha256:&lt;hex&gt;</code> of the test report. For <code>PackageBuiltCredential</code> it is the
+      unit-test report, because that step compiles, runs the unit tests and packages. For the tested credentials it is
+      the step's own report.</dd>
     <dt id="registry"><code>registry</code></dt>
     <dd>The registry a publish step published to, as its URL, for example <code>https://ghcr.io</code>.</dd>
     <dt id="decision"><code>decision</code></dt>
@@ -361,15 +361,15 @@
   </dl>
 
   <h2 id="checks">What the verifier checks</h2>
-  <p>The JSON Schema checks each credential's shape: the step, artifact type and fields that belong to its type.
-    It cannot check:</p>
+  <p>The JSON Schema checks each credential's shape, which is the step, the artifact type and the fields that belong
+    to its type. The verifier checks what the schema cannot:</p>
   <ul>
-    <li>who issued the credential: the verifier checks that the issuer holds a role credential with the step's issuer
-      role and a <code>scope</code> equal to <code>pipelineRun.repository</code></li>
-    <li>that <code>id</code> and <code>digest</code> name the same artifact, and that <code>inputs</code> and
-      <code>previousCredential</code> point to credentials of the same run</li>
-    <li>the signature, the <code>credentialDigest</code> links, or the order of the steps</li>
+    <li>The issuer holds a role credential with the step's issuer role and a <code>scope</code> equal to
+      <code>pipelineRun.repository</code>.</li>
+    <li><code>id</code> and <code>digest</code> name the same artifact, and <code>inputs</code> and
+      <code>previousCredential</code> point to credentials of the same run.</li>
+    <li>The signature and the <code>credentialDigest</code> links are valid, and the steps are in order.</li>
   </ul>
-  <p>ACA-Py does not check the JSON Schema either; the verifier must.</p>
+  <p>ACA-Py does not check the JSON Schema either, so the verifier must check it.</p>
 </body>
 </html>
