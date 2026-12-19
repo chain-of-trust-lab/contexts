@@ -9,7 +9,7 @@
     "ProvenanceCredential",
     "PackageBuiltCredential"
   ],
-  "issuer": "did:sov:29XjXQCyrW8KiqqWg4dAkV",
+  "issuer": "did:sov:PjbesHnmg797ocnTZTGwMw",
   "issuanceDate": "2026-11-19T09:18:31Z",
   "credentialSchema": {
     "id": "https://chain-of-trust-lab.github.io/contexts/provenance/v1.schema.json",

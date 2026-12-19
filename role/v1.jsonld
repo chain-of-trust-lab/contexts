@@ -3,8 +3,7 @@
     "@version": 1.1,
     "@protected": true,
     "RoleCredential": "https://chain-of-trust-lab.github.io/contexts/role/v1#RoleCredential",
-    "Person": "https://chain-of-trust-lab.github.io/contexts/role/v1#Person",
-    "Stage": "https://chain-of-trust-lab.github.io/contexts/role/v1#Stage",
+    "Human": "https://chain-of-trust-lab.github.io/contexts/role/v1#Human",
     "Service": "https://chain-of-trust-lab.github.io/contexts/role/v1#Service",
     "role": {
       "@id": "https://chain-of-trust-lab.github.io/contexts/role/v1#role",
@@ -12,11 +11,11 @@
       "@context": {
         "@protected": true,
         "AuthorizedMaintainer": "https://chain-of-trust-lab.github.io/contexts/role/v1#AuthorizedMaintainer",
-        "ReleaseApprover": "https://chain-of-trust-lab.github.io/contexts/role/v1#ReleaseApprover",
+        "Gatekeeper": "https://chain-of-trust-lab.github.io/contexts/role/v1#Gatekeeper",
         "Builder": "https://chain-of-trust-lab.github.io/contexts/role/v1#Builder",
         "Tester": "https://chain-of-trust-lab.github.io/contexts/role/v1#Tester",
         "Publisher": "https://chain-of-trust-lab.github.io/contexts/role/v1#Publisher",
-        "DeployGate": "https://chain-of-trust-lab.github.io/contexts/role/v1#DeployGate",
+        "Deployer": "https://chain-of-trust-lab.github.io/contexts/role/v1#Deployer",
         "ReleaseCustodian": "https://chain-of-trust-lab.github.io/contexts/role/v1#ReleaseCustodian"
       }
     },

@@ -19,25 +19,19 @@
         "@type": "rdfs:Class",
         "rdfs:subClassOf": { "@id": "cred:VerifiableCredential" },
         "rdfs:label": "Role credential",
-        "rdfs:comment": "Issued by the organization. Grants its subject one role in the pipeline of one repository."
+        "rdfs:comment": "Issued by the organization or by a repository. States the role of its subject."
       },
       {
-        "@id": "v:Person",
+        "@id": "v:Human",
         "@type": "rdfs:Class",
-        "rdfs:label": "Person",
-        "rdfs:comment": "A human actor who acts through their own agent. Holds the Authorized Maintainer or Release Approver role."
-      },
-      {
-        "@id": "v:Stage",
-        "@type": "rdfs:Class",
-        "rdfs:label": "Stage",
-        "rdfs:comment": "An automated pipeline stage with its own agent and runner. Holds the Builder, Tester or Publisher role."
+        "rdfs:label": "Human",
+        "rdfs:comment": "A person who acts through their own agent. Holds the Authorized Maintainer or Gatekeeper role."
       },
       {
         "@id": "v:Service",
         "@type": "rdfs:Class",
         "rdfs:label": "Service",
-        "rdfs:comment": "A long-running service outside the pipeline steps. Holds the Release Custodian or Deploy Gate role."
+        "rdfs:comment": "A service with its own agent: the repository or a pipeline stage. Holds the Builder, Tester, Publisher, Deployer or Release Custodian role."
       },
       {
         "@id": "v:Role",
@@ -57,7 +51,7 @@
         "@type": "rdf:Property",
         "rdfs:range": { "@id": "rdfs:Resource" },
         "rdfs:label": "scope",
-        "rdfs:comment": "The repository the role applies to, as its GitHub URL."
+        "rdfs:comment": "The repository the role applies to, as its GitHub URL. Absent from the credential the organization issues to an actor."
       },
       {
         "@id": "v:AuthorizedMaintainer",
@@ -66,10 +60,10 @@
         "rdfs:comment": "A person allowed to commit to the repository. Issues Source committed credentials."
       },
       {
-        "@id": "v:ReleaseApprover",
+        "@id": "v:Gatekeeper",
         "@type": "v:Role",
-        "rdfs:label": "Release Approver",
-        "rdfs:comment": "A person who approves a built image for release. Issues Image approved credentials."
+        "rdfs:label": "Gatekeeper",
+        "rdfs:comment": "A person who gives the release approval for a published image. Issues Image approved credentials."
       },
       {
         "@id": "v:Builder",
@@ -87,19 +81,19 @@
         "@id": "v:Publisher",
         "@type": "v:Role",
         "rdfs:label": "Publisher",
-        "rdfs:comment": "The deliver stage. Publishes the package and the image, and issues the published credentials."
+        "rdfs:comment": "The publish stage. Publishes the package and the image, and issues the published credentials."
       },
       {
-        "@id": "v:DeployGate",
+        "@id": "v:Deployer",
         "@type": "v:Role",
-        "rdfs:label": "Deploy Gate",
-        "rdfs:comment": "Verifies the chain of step credentials before deployment. Issues Image deployed credentials."
+        "rdfs:label": "Deployer",
+        "rdfs:comment": "The deploy stage. Verifies the Verifiable identity chain before it deploys. Issues Image deployed credentials."
       },
       {
         "@id": "v:ReleaseCustodian",
         "@type": "v:Role",
         "rdfs:label": "Release Custodian",
-        "rdfs:comment": "The project's release holder. Collects the step credentials and presents the chain to the deploy gate."
+        "rdfs:comment": "Held by the repository. Collects the provenance credentials of each run and presents them to verifiers by role."
       }
     ]
   }
@@ -112,21 +106,26 @@
 
   <section class="term">
     <h2 id="RoleCredential">RoleCredential</h2>
-    <p>Class. A verifiable credential issued by the organization that grants its subject one role in the pipeline of one
-      repository. <code>credentialSubject.id</code> names the holder, <code>credentialSubject.type</code> names its
+    <p>Class. A verifiable credential, issued by the organization or by a repository, that states the role of its
+      subject. <code>credentialSubject.id</code> names the holder, <code>credentialSubject.type</code> names its
       actor type, and <code>issuanceDate</code> gives the issue time.</p>
   </section>
 
   <h2>Actor types</h2>
   <p>The value of <code>credentialSubject.type</code>. Each role belongs to one type.</p>
   <dl>
-    <dt id="Person"><code>Person</code></dt>
-    <dd>A human actor who acts through their own agent. Roles: Authorized Maintainer, Release Approver.</dd>
-    <dt id="Stage"><code>Stage</code></dt>
-    <dd>An automated pipeline stage with its own agent and runner. Roles: Builder, Tester, Publisher.</dd>
+    <dt id="Human"><code>Human</code></dt>
+    <dd>A person who acts through their own agent. Roles: Authorized Maintainer, Gatekeeper.</dd>
     <dt id="Service"><code>Service</code></dt>
-    <dd>A long-running service outside the pipeline steps. Roles: Release Custodian, Deploy Gate.</dd>
+    <dd>A service with its own agent: the repository or a pipeline stage. Roles: Builder, Tester, Publisher, Deployer,
+      Release Custodian.</dd>
   </dl>
+
+  <h2 id="issuers">Who issues what</h2>
+  <p>The organization issues one role credential to the repository and one to each actor. The one to an actor names no
+    repository. The repository issues a second one to each actor, and it names that repository. A verifier accepts an
+    actor only with both, and only if the repository holds the Release Custodian credential from the organization for
+    that repository. A verifier also checks that each credential is signed by its <code>issuer</code>.</p>
 
   <section class="term">
     <h2 id="Role">Role</h2>
@@ -141,25 +140,26 @@
   <section class="term">
     <h2 id="scope">scope</h2>
     <p>Property. The repository the role applies to, as its GitHub URL, for example
-      <code>https://github.com/chain-of-trust-lab/rest-api</code>.</p>
+      <code>https://github.com/chain-of-trust-lab/rest-api</code>. The credential the organization issues to an actor
+      has none.</p>
   </section>
 
   <h2>Roles</h2>
   <dl>
     <dt id="AuthorizedMaintainer"><code>AuthorizedMaintainer</code>: Authorized Maintainer</dt>
     <dd>A person allowed to commit to the repository. Issues Source committed credentials.</dd>
-    <dt id="ReleaseApprover"><code>ReleaseApprover</code>: Release Approver</dt>
-    <dd>A person who approves a built image for release. Issues Image approved credentials.</dd>
+    <dt id="Gatekeeper"><code>Gatekeeper</code>: Gatekeeper</dt>
+    <dd>A person who gives the release approval for a published image. Issues Image approved credentials.</dd>
     <dt id="Builder"><code>Builder</code>: Builder</dt>
     <dd>The build stage. Issues Package built and Image built credentials.</dd>
     <dt id="Tester"><code>Tester</code>: Tester</dt>
     <dd>The test stage. Issues the tested credentials.</dd>
     <dt id="Publisher"><code>Publisher</code>: Publisher</dt>
-    <dd>The deliver stage. Publishes the package and the image, and issues the published credentials.</dd>
-    <dt id="DeployGate"><code>DeployGate</code>: Deploy Gate</dt>
-    <dd>Verifies the chain of step credentials before deployment. Issues Image deployed credentials.</dd>
+    <dd>The publish stage. Publishes the package and the image, and issues the published credentials.</dd>
+    <dt id="Deployer"><code>Deployer</code>: Deployer</dt>
+    <dd>The deploy stage. Verifies the Verifiable identity chain before it deploys. Issues Image deployed credentials.</dd>
     <dt id="ReleaseCustodian"><code>ReleaseCustodian</code>: Release Custodian</dt>
-    <dd>The project's release holder. Collects the step credentials and presents the chain to the deploy gate.</dd>
+    <dd>Held by the repository. Collects the provenance credentials of each run and presents them to verifiers by role.</dd>
   </dl>
 </body>
 </html>

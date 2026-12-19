@@ -75,14 +75,14 @@
         "@type": "rdfs:Class",
         "rdfs:subClassOf": { "@id": "v:ProvenanceCredential" },
         "rdfs:label": "Image approved credential",
-        "rdfs:comment": "A Release Approver decided whether the deployable image may be deployed to an environment."
+        "rdfs:comment": "A Gatekeeper decided whether the deployable image may be deployed to an environment."
       },
       {
         "@id": "v:ImageDeployedCredential",
         "@type": "rdfs:Class",
         "rdfs:subClassOf": { "@id": "v:ProvenanceCredential" },
         "rdfs:label": "Image deployed credential",
-        "rdfs:comment": "The Deploy Gate verified the chain and deployed the deployable image. The last credential of a run."
+        "rdfs:comment": "The Deploy Stage verified the Verifiable identity chain and deployed the deployable image. The last credential of a run."
       },
       {
         "@id": "v:SourceRevision",
@@ -213,7 +213,7 @@
         "@type": "rdf:Property",
         "rdfs:range": { "@id": "v:Decision" },
         "rdfs:label": "decision",
-        "rdfs:comment": "The Release Approver's decision."
+        "rdfs:comment": "The Gatekeeper's decision."
       },
       {
         "@id": "v:environment",
@@ -249,7 +249,7 @@
     <p>Class. Records one pipeline step done to one artifact. Its <code>type</code> lists
       <code>VerifiableCredential</code>, <code>ProvenanceCredential</code> and exactly one of the step types below.
       It is signed with <code>Ed25519Signature2018</code> by the issuer's <code>did:sov</code> DID and sent to the
-      project agent, which holds the run's chain.</p>
+      repository agent, which holds the run's Chain of Provenance.</p>
     <p>The subject's fields <code>id</code>, <code>type</code>, <code>name</code>, <code>digest</code>,
       <code>step</code> and <code>pipelineRun</code> are always present. The table below gives the rest.</p>
   </section>
@@ -271,18 +271,18 @@
       <tr><td id="PackageTestedCredential"><code>PackageTestedCredential</code></td><td><code>test-package</code></td>
         <td>Tester</td><td>Package</td><td><code>result</code>, <code>reportDigest</code></td></tr>
       <tr><td id="PackagePublishedCredential"><code>PackagePublishedCredential</code></td>
-        <td><code>deliver-package</code></td><td>Publisher</td><td>Package</td>
+        <td><code>publish-package</code></td><td>Publisher</td><td>Package</td>
         <td><code>location</code>, <code>registry</code></td></tr>
       <tr><td id="ImageBuiltCredential"><code>ImageBuiltCredential</code></td><td><code>build-image</code></td>
         <td>Builder</td><td>DeployableImage</td><td><code>inputs</code> with the package</td></tr>
       <tr><td id="ImageTestedCredential"><code>ImageTestedCredential</code></td><td><code>test-image</code></td>
         <td>Tester</td><td>DeployableImage</td><td><code>result</code>, <code>reportDigest</code></td></tr>
-      <tr><td id="ImagePublishedCredential"><code>ImagePublishedCredential</code></td><td><code>deliver-image</code></td>
+      <tr><td id="ImagePublishedCredential"><code>ImagePublishedCredential</code></td><td><code>publish-image</code></td>
         <td>Publisher</td><td>DeployableImage</td><td><code>location</code>, <code>registry</code></td></tr>
       <tr><td id="ImageApprovedCredential"><code>ImageApprovedCredential</code></td><td><code>approve</code></td>
-        <td>Release Approver</td><td>DeployableImage</td><td><code>decision</code>, <code>environment</code></td></tr>
+        <td>Gatekeeper</td><td>DeployableImage</td><td><code>decision</code>, <code>environment</code></td></tr>
       <tr><td id="ImageDeployedCredential"><code>ImageDeployedCredential</code></td><td><code>deploy</code></td>
-        <td>Deploy Gate</td><td>DeployableImage</td><td><code>environment</code></td></tr>
+        <td>Deployer</td><td>DeployableImage</td><td><code>environment</code></td></tr>
     </tbody>
   </table>
   </div>
@@ -329,8 +329,8 @@
     <dd>The run attempt that did the step. <code>id</code> is the attempt's URL,
       <code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/actions/runs/&lt;runId&gt;/attempts/&lt;runAttempt&gt;</code>.</dd>
     <dt id="repository"><code>repository</code></dt>
-    <dd>The repository of the run, as its GitHub URL. It matches the <code>scope</code> of the issuer's role
-      credential.</dd>
+    <dd>The repository of the run, as its GitHub URL. It matches the <code>scope</code> of the role credential the
+      repository issued to the issuer.</dd>
     <dt id="workflow"><code>workflow</code></dt>
     <dd>The path of the workflow file, for example <code>.github/workflows/chain.yml</code>.</dd>
     <dt id="workflowDigest"><code>workflowDigest</code></dt>
@@ -354,7 +354,7 @@
     <dt id="registry"><code>registry</code></dt>
     <dd>The registry a publish step published to, as its URL, for example <code>https://ghcr.io</code>.</dd>
     <dt id="decision"><code>decision</code></dt>
-    <dd>The Release Approver's decision: <code id="Approved">Approved</code> or <code id="Rejected">Rejected</code>.</dd>
+    <dd>The Gatekeeper's decision: <code id="Approved">Approved</code> or <code id="Rejected">Rejected</code>.</dd>
     <dt id="environment"><code>environment</code></dt>
     <dd>The environment an image is approved for or deployed to: <code id="Staging">Staging</code> or
       <code id="Production">Production</code>.</dd>
@@ -364,8 +364,8 @@
   <p>The JSON Schema checks each credential's shape, which is the step, the artifact type and the fields that belong
     to its type. The verifier checks what the schema cannot:</p>
   <ul>
-    <li>The issuer holds a role credential with the step's issuer role and a <code>scope</code> equal to
-      <code>pipelineRun.repository</code>.</li>
+    <li>The issuer holds the step's issuer role in two <a href="../role/v1#issuers">role credentials</a>, one from the
+      organization and one from the repository, whose <code>scope</code> equals <code>pipelineRun.repository</code>.</li>
     <li><code>id</code> and <code>digest</code> name the same artifact, and <code>inputs</code> and
       <code>previousCredential</code> point to credentials of the same run.</li>
     <li>The signature and the <code>credentialDigest</code> links are valid, and the steps are in order.</li>

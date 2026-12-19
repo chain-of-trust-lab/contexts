@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://chain-of-trust-lab.github.io/contexts/role/v1.schema.json",
   "title": "RoleCredential v1",
-  "description": "A W3C verifiable credential that grants its subject one role in the pipeline of one repository. Terms: https://chain-of-trust-lab.github.io/contexts/role/v1",
+  "description": "A W3C verifiable credential that states the role of its subject. An actor holds two, one from the organization and one from the repository. Terms: https://chain-of-trust-lab.github.io/contexts/role/v1",
   "type": "object",
   "required": ["@context", "type", "issuer", "issuanceDate", "credentialSubject"],
   "properties": {
@@ -22,7 +22,7 @@
       ]
     },
     "issuer": {
-      "description": "The organization that grants the role.",
+      "description": "The organization or the repository that grants the role.",
       "oneOf": [
         { "$ref": "#/$defs/did" },
         { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/$defs/did" } } }
@@ -31,44 +31,44 @@
     "issuanceDate": { "type": "string", "format": "date-time" },
     "credentialSubject": {
       "type": "object",
-      "required": ["id", "type", "role", "scope"],
+      "required": ["id", "type", "role"],
       "additionalProperties": false,
       "properties": {
         "id": { "description": "The holder of the role.", "$ref": "#/$defs/did" },
         "type": {
           "description": "What kind of actor the holder is.",
-          "enum": ["Person", "Stage", "Service"]
+          "enum": ["Human", "Service"]
         },
         "role": {
           "description": "The pipeline role granted to the holder.",
           "enum": [
             "AuthorizedMaintainer",
-            "ReleaseApprover",
+            "Gatekeeper",
             "Builder",
             "Tester",
             "Publisher",
-            "DeployGate",
+            "Deployer",
             "ReleaseCustodian"
           ]
         },
         "scope": {
-          "description": "The repository the role applies to.",
+          "description": "The repository the role applies to. Present in every credential a repository issues and in the repository's own credential. Absent from the credential the organization issues to an actor. This schema cannot check who issued a credential: the verifier does.",
           "type": "string",
           "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
         }
       },
       "allOf": [
         {
-          "if": { "properties": { "role": { "enum": ["AuthorizedMaintainer", "ReleaseApprover"] } } },
-          "then": { "properties": { "type": { "const": "Person" } } }
+          "if": { "properties": { "role": { "enum": ["AuthorizedMaintainer", "Gatekeeper"] } } },
+          "then": { "properties": { "type": { "const": "Human" } } }
         },
         {
-          "if": { "properties": { "role": { "enum": ["Builder", "Tester", "Publisher"] } } },
-          "then": { "properties": { "type": { "const": "Stage" } } }
-        },
-        {
-          "if": { "properties": { "role": { "enum": ["DeployGate", "ReleaseCustodian"] } } },
+          "if": { "properties": { "role": { "enum": ["Builder", "Tester", "Publisher", "Deployer", "ReleaseCustodian"] } } },
           "then": { "properties": { "type": { "const": "Service" } } }
+        },
+        {
+          "if": { "properties": { "role": { "const": "ReleaseCustodian" } } },
+          "then": { "required": ["scope"] }
         }
       ]
     }

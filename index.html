@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="style.css">
-  <title>Chain of Trust contexts</title>
+  <title>Verifiable identity chain contexts</title>
 </head>
 <body>
-  <h1>Chain of Trust contexts</h1>
+  <h1>Verifiable identity chain contexts</h1>
   <p>JSON-LD contexts for the verifiable credentials of the master thesis "Enhancing Software Supply Chain Security
     Through Verifiable Identity Chains and Impersonation Prevention" (TU Berlin).</p>
   <section class="term">
     <h2 id="role-v1">RoleCredential v1</h2>
-    <p>Grants an actor one role in the pipeline of one repository. The actor is a person, a stage or a service.</p>
+    <p>States the role of an actor, which is a human or a service. An actor holds one from the organization and one from
+      the repository.</p>
     <dl>
       <dt>Context</dt>
       <dd><a href="role/v1.jsonld"><code>https://chain-of-trust-lab.github.io/contexts/role/v1.jsonld</code></a></dd>
@@ -23,7 +24,7 @@
       <dd><a href="role/v1.schema.json"><code>https://chain-of-trust-lab.github.io/contexts/role/v1.schema.json</code></a>
         checks a credential, including that the actor type fits the role.</dd>
       <dt>Examples</dt>
-      <dd>The seven role credentials of the <a href="#examples">end-to-end example</a>.</dd>
+      <dd>The thirteen role credentials of the <a href="#examples">end-to-end example</a>.</dd>
     </dl>
   </section>
   <section class="term">
@@ -46,7 +47,7 @@
     </dl>
   </section>
   <h2 id="role-and-provenance">Role and provenance</h2>
-  <p>The deploy gate trusts a provenance credential only if its issuer holds the role credential for that step.</p>
+  <p>A verifier trusts a provenance credential only if its issuer holds both role credentials for that step.</p>
   <div class="scroll">
   <table>
     <thead>
@@ -54,16 +55,16 @@
     </thead>
     <tbody>
       <tr><td>Says</td><td>who may act</td><td>what was done to an artifact</td></tr>
-      <tr><td>Subject</td><td>an actor, which is a person, a stage or a service</td><td>an artifact, by digest</td></tr>
-      <tr><td>Issuer</td><td>the organization</td><td>the actor that did the step</td></tr>
-      <tr><td>Example</td><td>the build agent is a Builder for <code>rest-api</code></td>
+      <tr><td>Subject</td><td>an actor, which is a human or a service</td><td>an artifact, by digest</td></tr>
+      <tr><td>Issuer</td><td>the organization or the repository</td><td>the actor that did the step</td></tr>
+      <tr><td>Example</td><td>the build agent is a Builder, and is one for <code>rest-api</code></td>
         <td>package <code>sha256:…</code> was built from commit <code>32f6217…</code></td></tr>
     </tbody>
   </table>
   </div>
   <h2 id="examples">End-to-end example</h2>
   <p><a href="https://github.com/chain-of-trust-lab/contexts/tree/main/examples">One consistent scenario</a> for
-    <code>chain-of-trust-lab/rest-api</code>. The organization gives seven agents their
+    <code>chain-of-trust-lab/rest-api</code>. The organization and the repository give seven agents their
     <a href="https://github.com/chain-of-trust-lab/contexts/tree/main/examples/role">role credentials</a>. Then one
     pipeline run of one commit issues the nine
     <a href="https://github.com/chain-of-trust-lab/contexts/tree/main/examples/provenance">provenance credentials</a>,
