@@ -1,7 +1,7 @@
 # End-to-end example
 
 This is one consistent scenario with every credential of the Verifiable identity chain, for the repository
-[chain-of-trust-lab/rest-api](https://github.com/chain-of-trust-lab/rest-api). It has two parts:
+[chain-of-trust-lab/app-verified](https://github.com/chain-of-trust-lab/app-verified). It has two parts:
 
 1. The Chain of Authority. The organization and the repository give each actor its role, as `04.bootstrap` does. The
    role credentials are in [`role/`](role).
@@ -16,10 +16,10 @@ ledger.
 
 ## Agents and role credentials
 
-The organization, `did:sov:Q9xmwH7kxuXko5rHnNXA3T`, issues one role credential to the repository and one to each actor,
+The organization, `did:sov:BG9k9fegesHtGuGBr1v9mC`, issues one role credential to the repository and one to each actor,
 in [`role/organization/`](role/organization). The one to an actor has no `scope`. The repository,
-`did:sov:Y1FG4WVVc4hSXfqyTD51a6`, issues a second one to each actor, in [`role/repository/`](role/repository), with the
-scope `https://github.com/chain-of-trust-lab/rest-api`. A verifier accepts an actor only with both.
+`did:sov:Ez3SB3U112Dde6jx81MnsY`, issues a second one to each actor, in [`role/repository/`](role/repository), with the
+scope `https://github.com/chain-of-trust-lab/app-verified`. A verifier accepts an actor only with both.
 
 ```
 Organization ──────────────────────────────▶ actor   (role/organization/02 to 07)
@@ -30,17 +30,17 @@ Organization ──────────────────────�
 
 | Credentials | Agent | DID | Actor type | Role | Issues |
 | --- | --- | --- | --- | --- | --- |
-| [org 01](role/organization/01-repository.json) | repository | `did:sov:Y1FG4WVVc4hSXfqyTD51a6` | Service | ReleaseCustodian | the actors' second credentials, holds the run |
-| [org 02](role/organization/02-maintainer.json), [repo 02](role/repository/02-maintainer.json) | maintainer | `did:sov:VYThQqghPQKZrDNCTw4oH6` | Human | AuthorizedMaintainer | 01 |
-| [org 03](role/organization/03-gatekeeper.json), [repo 03](role/repository/03-gatekeeper.json) | gatekeeper | `did:sov:15VKS38YWGtMq6dcKbUx5Q` | Human | Gatekeeper | 08 |
-| [org 04](role/organization/04-build.json), [repo 04](role/repository/04-build.json) | build | `did:sov:PjbesHnmg797ocnTZTGwMw` | Service | Builder | 02, 05 |
-| [org 05](role/organization/05-test.json), [repo 05](role/repository/05-test.json) | test | `did:sov:17e4bMeXk2F4gSBzds73gp` | Service | Tester | 03, 06 |
-| [org 06](role/organization/06-publish.json), [repo 06](role/repository/06-publish.json) | publish | `did:sov:V5DGpzpvif9S9ur4R5HtD6` | Service | Publisher | 04, 07 |
-| [org 07](role/organization/07-deploy.json), [repo 07](role/repository/07-deploy.json) | deploy | `did:sov:YW76vkeopyzaoAC5wbXT8n` | Service | Deployer | 09 |
+| [org 01](role/organization/01-repository.json) | repository | `did:sov:Ez3SB3U112Dde6jx81MnsY` | Service | ReleaseCustodian | the actors' second credentials, holds the run |
+| [org 02](role/organization/02-maintainer.json), [repo 02](role/repository/02-maintainer.json) | maintainer | `did:sov:2L1F5ASHrxZ3coGVaDPeh4` | Human | AuthorizedMaintainer | 01 |
+| [org 03](role/organization/03-gatekeeper.json), [repo 03](role/repository/03-gatekeeper.json) | gatekeeper | `did:sov:StAkHWgEdkANmqfc5K1TeD` | Human | Gatekeeper | 08 |
+| [org 04](role/organization/04-build.json), [repo 04](role/repository/04-build.json) | build | `did:sov:C6CwjjRb6dPo5eA5NBKeTr` | Service | Builder | 02, 05 |
+| [org 05](role/organization/05-test.json), [repo 05](role/repository/05-test.json) | test | `did:sov:VVbMKJiviz6xDx1Vhxen6J` | Service | Tester | 03, 06 |
+| [org 06](role/organization/06-publish.json), [repo 06](role/repository/06-publish.json) | publish | `did:sov:7YuuDKUxHu6tPZKWwGjckm` | Service | Publisher | 04, 07 |
+| [org 07](role/organization/07-deploy.json), [repo 07](role/repository/07-deploy.json) | deploy | `did:sov:9SN5upHfEPHLUsj15PfscB` | Service | Deployer | 09 |
 
 ## The pipeline run
 
-The example is run [19482736105](https://github.com/chain-of-trust-lab/rest-api/actions/runs/19482736105/attempts/1),
+The example is run [19482736105](https://github.com/chain-of-trust-lab/app-verified/actions/runs/19482736105/attempts/1),
 attempt 1, of `.github/workflows/pipeline.yml`, on 19 Nov 2026. The commit `32f62178379e…` gives the version
 `0.0.1-32f62178379e`.
 
@@ -60,9 +60,9 @@ The artifacts are these:
 
 | Subject | `id` | `name` |
 | --- | --- | --- |
-| commit | `urn:git:sha1:32f62178379e…` | `https://github.com/chain-of-trust-lab/rest-api` |
-| package | `urn:sha256:0517e61b0f0a…` | `pkg:maven/com.github.chain-of-trust-lab/rest-api@0.0.1-32f62178379e` |
-| image | `urn:sha256:2a1ec909d4c8…` | `ghcr.io/chain-of-trust-lab/rest-api:0.0.1-32f62178379e` |
+| commit | `urn:git:sha1:32f62178379e…` | `https://github.com/chain-of-trust-lab/app-verified` |
+| package | `urn:sha256:0517e61b0f0a…` | `pkg:maven/com.github.chain-of-trust-lab/app-verified@0.0.1-32f62178379e` |
+| image | `urn:sha256:2a1ec909d4c8…` | `ghcr.io/chain-of-trust-lab/app-verified:0.0.1-32f62178379e` |
 
 ## What fits together
 

@@ -9,7 +9,7 @@
     "ProvenanceCredential",
     "PackageBuiltCredential"
   ],
-  "issuer": "did:sov:PjbesHnmg797ocnTZTGwMw",
+  "issuer": "did:sov:C6CwjjRb6dPo5eA5NBKeTr",
   "issuanceDate": "2026-11-19T09:18:31Z",
   "credentialSchema": {
     "id": "https://chain-of-trust-lab.github.io/contexts/provenance/v1.schema.json",
@@ -18,14 +18,14 @@
   "credentialSubject": {
     "id": "urn:sha256:0517e61b0f0ac689d20a43ee05f6608c3977d3c20afa71b9969c465fcb0f0a13",
     "type": "Package",
-    "name": "pkg:maven/com.github.chain-of-trust-lab/rest-api@0.0.1-32f62178379e",
+    "name": "pkg:maven/com.github.chain-of-trust-lab/app-verified@0.0.1-32f62178379e",
     "digest": "sha256:0517e61b0f0ac689d20a43ee05f6608c3977d3c20afa71b9969c465fcb0f0a13",
     "step": "build-package",
     "inputs": [
       {
         "id": "urn:git:sha1:32f62178379ee28d915fbbeaa0e2ed2e8cfc4a91",
         "type": "SourceRevision",
-        "name": "https://github.com/chain-of-trust-lab/rest-api",
+        "name": "https://github.com/chain-of-trust-lab/app-verified",
         "digest": "sha1:32f62178379ee28d915fbbeaa0e2ed2e8cfc4a91"
       }
     ],
@@ -36,8 +36,8 @@
       "credentialDigest": "sha256:87368596cd57ec18fead81c39b0199d10a8e83bd7a1e284d182c7d9240e99be1"
     },
     "pipelineRun": {
-      "id": "https://github.com/chain-of-trust-lab/rest-api/actions/runs/19482736105/attempts/1",
-      "repository": "https://github.com/chain-of-trust-lab/rest-api",
+      "id": "https://github.com/chain-of-trust-lab/app-verified/actions/runs/19482736105/attempts/1",
+      "repository": "https://github.com/chain-of-trust-lab/app-verified",
       "workflow": ".github/workflows/pipeline.yml",
       "workflowDigest": "sha256:210ceb8c3a3d9e1fbc7e9ce77bad7dc27ea92bacfe4dc484ff8ae74e14052218",
       "runId": "19482736105",
