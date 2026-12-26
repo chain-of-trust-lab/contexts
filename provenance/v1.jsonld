@@ -3,46 +3,62 @@
     "@version": 1.1,
     "@protected": true,
     "ProvenanceCredential": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#ProvenanceCredential",
-    "SourceCommittedCredential": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#SourceCommittedCredential",
-    "PackageBuiltCredential": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#PackageBuiltCredential",
-    "PackageTestedCredential": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#PackageTestedCredential",
-    "PackagePublishedCredential": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#PackagePublishedCredential",
-    "ImageBuiltCredential": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#ImageBuiltCredential",
-    "ImageTestedCredential": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#ImageTestedCredential",
-    "ImagePublishedCredential": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#ImagePublishedCredential",
-    "ImageApprovedCredential": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#ImageApprovedCredential",
-    "ImageDeployedCredential": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#ImageDeployedCredential",
+    "SourceCommitted": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#SourceCommitted",
+    "PackageBuilt": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#PackageBuilt",
+    "PackageTested": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#PackageTested",
+    "PackagePublished": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#PackagePublished",
+    "ImageBuilt": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#ImageBuilt",
+    "ImageTested": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#ImageTested",
+    "ImagePublished": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#ImagePublished",
+    "DeploymentAuthorized": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#DeploymentAuthorized",
+    "DeploymentReleased": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#DeploymentReleased",
     "SourceRevision": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#SourceRevision",
     "Package": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#Package",
-    "DeployableImage": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#DeployableImage",
+    "Image": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#Image",
     "name": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#name",
     "digest": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#digest",
     "location": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#location",
-    "step": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#step",
+    "title": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#title",
+    "resource": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#resource",
+    "containerImage": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#containerImage",
+    "artifact": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#artifact",
+    "issuerRoleCredential": {
+      "@id": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#issuerRoleCredential",
+      "@context": {
+        "@protected": true,
+        "Human": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#Human",
+        "Service": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#Service",
+        "role": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#role"
+      }
+    },
     "inputs": {
       "@id": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#inputs",
       "@container": "@set"
     },
     "previousCredential": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#previousCredential",
     "credentialDigest": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#credentialDigest",
-    "pipelineRun": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#pipelineRun",
+    "pipeline": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#pipeline",
     "repository": {
       "@id": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#repository",
       "@type": "@id"
     },
+    "attempt": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#attempt",
+    "job": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#job",
     "workflow": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#workflow",
-    "workflowDigest": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#workflowDigest",
-    "runId": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#runId",
-    "runAttempt": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#runAttempt",
-    "sbomDigest": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#sbomDigest",
-    "reportDigest": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#reportDigest",
-    "result": {
-      "@id": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#result",
-      "@type": "@vocab",
+    "filename": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#filename",
+    "test": {
+      "@id": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#test",
       "@context": {
         "@protected": true,
-        "Passed": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#Passed",
-        "Failed": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#Failed"
+        "result": {
+          "@id": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#result",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "Passed": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#Passed",
+            "Failed": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#Failed"
+          }
+        }
       }
     },
     "registry": {
@@ -66,6 +82,10 @@
         "Staging": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#Staging",
         "Production": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#Production"
       }
+    },
+    "deployedAt": {
+      "@id": "https://chain-of-trust-lab.github.io/contexts/provenance/v1#deployedAt",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
     }
   }
 }

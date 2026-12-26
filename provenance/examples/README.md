@@ -9,8 +9,8 @@ them.
 
 | File | Why the schema rejects it |
 | --- | --- |
-| [missing-previous-credential.json](invalid/missing-previous-credential.json) | It is a PackageBuiltCredential without `previousCredential`. |
-| [wrong-artifact-type.json](invalid/wrong-artifact-type.json) | It is a PackageBuiltCredential whose subject is a DeployableImage. |
+| [missing-previous-credential.json](invalid/missing-previous-credential.json) | It is a PackageBuilt credential without `previousCredential`. |
+| [wrong-artifact-type.json](invalid/wrong-artifact-type.json) | It is a PackageBuilt credential whose artifact is an Image. |
 | [undefined-field.json](invalid/undefined-field.json) | It has a field that the context does not define. ACA-Py also refuses to sign it. |
-| [unknown-result.json](invalid/unknown-result.json) | It has a `result` that is neither Passed nor Failed. |
-| [inputs-on-test-step.json](invalid/inputs-on-test-step.json) | It has `inputs` on a PackageTestedCredential, but only build steps have them. |
+| [unknown-result.json](invalid/unknown-result.json) | It has a `test.result` that is neither Passed nor Failed. |
+| [inputs-on-test-step.json](invalid/inputs-on-test-step.json) | It has `inputs` on a PackageTested credential, but only build steps have them. |

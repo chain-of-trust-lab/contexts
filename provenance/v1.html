@@ -17,125 +17,186 @@
       {
         "@id": "v:ProvenanceCredential",
         "@type": "rdfs:Class",
-        "rdfs:subClassOf": { "@id": "cred:VerifiableCredential" },
+        "rdfs:subClassOf": {
+          "@id": "cred:VerifiableCredential"
+        },
         "rdfs:label": "Provenance credential",
         "rdfs:comment": "Records one pipeline step done to one artifact, linked to the run's previous credential. Every provenance credential also has one of the nine step types."
       },
       {
-        "@id": "v:SourceCommittedCredential",
+        "@id": "v:SourceCommitted",
         "@type": "rdfs:Class",
-        "rdfs:subClassOf": { "@id": "v:ProvenanceCredential" },
-        "rdfs:label": "Source committed credential",
+        "rdfs:subClassOf": {
+          "@id": "v:ProvenanceCredential"
+        },
+        "rdfs:label": "Source committed",
         "rdfs:comment": "An Authorized Maintainer committed the source revision. The first credential of a run."
       },
       {
-        "@id": "v:PackageBuiltCredential",
+        "@id": "v:PackageBuilt",
         "@type": "rdfs:Class",
-        "rdfs:subClassOf": { "@id": "v:ProvenanceCredential" },
-        "rdfs:label": "Package built credential",
+        "rdfs:subClassOf": {
+          "@id": "v:ProvenanceCredential"
+        },
+        "rdfs:label": "Package built",
         "rdfs:comment": "The Builder compiled the source revision named in inputs, ran its unit tests and packaged it."
       },
       {
-        "@id": "v:PackageTestedCredential",
+        "@id": "v:PackageTested",
         "@type": "rdfs:Class",
-        "rdfs:subClassOf": { "@id": "v:ProvenanceCredential" },
-        "rdfs:label": "Package tested credential",
+        "rdfs:subClassOf": {
+          "@id": "v:ProvenanceCredential"
+        },
+        "rdfs:label": "Package tested",
         "rdfs:comment": "The Tester tested the package."
       },
       {
-        "@id": "v:PackagePublishedCredential",
+        "@id": "v:PackagePublished",
         "@type": "rdfs:Class",
-        "rdfs:subClassOf": { "@id": "v:ProvenanceCredential" },
-        "rdfs:label": "Package published credential",
+        "rdfs:subClassOf": {
+          "@id": "v:ProvenanceCredential"
+        },
+        "rdfs:label": "Package published",
         "rdfs:comment": "The Publisher published the package to a registry."
       },
       {
-        "@id": "v:ImageBuiltCredential",
+        "@id": "v:ImageBuilt",
         "@type": "rdfs:Class",
-        "rdfs:subClassOf": { "@id": "v:ProvenanceCredential" },
-        "rdfs:label": "Image built credential",
-        "rdfs:comment": "The Builder built the deployable image from the package named in inputs."
+        "rdfs:subClassOf": {
+          "@id": "v:ProvenanceCredential"
+        },
+        "rdfs:label": "Image built",
+        "rdfs:comment": "The Builder built the image from the package named in inputs."
       },
       {
-        "@id": "v:ImageTestedCredential",
+        "@id": "v:ImageTested",
         "@type": "rdfs:Class",
-        "rdfs:subClassOf": { "@id": "v:ProvenanceCredential" },
-        "rdfs:label": "Image tested credential",
-        "rdfs:comment": "The Tester tested the deployable image."
+        "rdfs:subClassOf": {
+          "@id": "v:ProvenanceCredential"
+        },
+        "rdfs:label": "Image tested",
+        "rdfs:comment": "The Tester tested the image."
       },
       {
-        "@id": "v:ImagePublishedCredential",
+        "@id": "v:ImagePublished",
         "@type": "rdfs:Class",
-        "rdfs:subClassOf": { "@id": "v:ProvenanceCredential" },
-        "rdfs:label": "Image published credential",
-        "rdfs:comment": "The Publisher published the deployable image to a registry."
+        "rdfs:subClassOf": {
+          "@id": "v:ProvenanceCredential"
+        },
+        "rdfs:label": "Image published",
+        "rdfs:comment": "The Publisher published the image to a registry."
       },
       {
-        "@id": "v:ImageApprovedCredential",
+        "@id": "v:DeploymentAuthorized",
         "@type": "rdfs:Class",
-        "rdfs:subClassOf": { "@id": "v:ProvenanceCredential" },
-        "rdfs:label": "Image approved credential",
-        "rdfs:comment": "A Gatekeeper decided whether the deployable image may be deployed to an environment."
+        "rdfs:subClassOf": {
+          "@id": "v:ProvenanceCredential"
+        },
+        "rdfs:label": "Deployment authorized",
+        "rdfs:comment": "A Gatekeeper decided whether the image may be deployed to an environment. It gives permission for an action that has not happened yet."
       },
       {
-        "@id": "v:ImageDeployedCredential",
+        "@id": "v:DeploymentReleased",
         "@type": "rdfs:Class",
-        "rdfs:subClassOf": { "@id": "v:ProvenanceCredential" },
-        "rdfs:label": "Image deployed credential",
-        "rdfs:comment": "The Deploy Stage verified the Verifiable identity chain and deployed the deployable image. The last credential of a run."
+        "rdfs:subClassOf": {
+          "@id": "v:ProvenanceCredential"
+        },
+        "rdfs:label": "Deployment released",
+        "rdfs:comment": "The Deploy Stage verified the Verifiable identity chain and released the deployment of the authorized image into the environment. The last credential of a run."
       },
       {
         "@id": "v:SourceRevision",
         "@type": "rdfs:Class",
         "rdfs:label": "Source revision",
-        "rdfs:comment": "A git commit, identified as urn:git:sha1:<commit> and named by its repository URL."
+        "rdfs:comment": "A git commit, identified as urn:git:sha1:<commit>."
       },
       {
         "@id": "v:Package",
         "@type": "rdfs:Class",
         "rdfs:label": "Package",
-        "rdfs:comment": "A built package, identified as urn:sha256:<digest> and named by its Maven purl."
+        "rdfs:comment": "A built package, identified by its Maven purl."
       },
       {
-        "@id": "v:DeployableImage",
+        "@id": "v:Image",
         "@type": "rdfs:Class",
-        "rdfs:label": "Deployable image",
-        "rdfs:comment": "A container image, identified as urn:sha256:<digest> and named by its image reference."
+        "rdfs:label": "Image",
+        "rdfs:comment": "A container image, identified by its image reference."
+      },
+      {
+        "@id": "v:artifact",
+        "@type": "rdf:Property",
+        "rdfs:label": "artifact",
+        "rdfs:comment": "The artifact the step acted on, with the evidence the step adds to it."
+      },
+      {
+        "@id": "v:issuerRoleCredential",
+        "@type": "rdf:Property",
+        "rdfs:label": "issuer role credential",
+        "rdfs:comment": "The kind of actor that issued the credential and the role it acted in."
+      },
+      {
+        "@id": "v:Human",
+        "@type": "rdfs:Class",
+        "rdfs:label": "Human",
+        "rdfs:comment": "An actor that is a person: the Authorized Maintainer or the Gatekeeper."
+      },
+      {
+        "@id": "v:Service",
+        "@type": "rdfs:Class",
+        "rdfs:label": "Service",
+        "rdfs:comment": "An actor that is a pipeline stage: the Builder, Tester, Publisher or Deployer."
+      },
+      {
+        "@id": "v:role",
+        "@type": "rdf:Property",
+        "rdfs:label": "role",
+        "rdfs:comment": "The role the issuer holds: AuthorizedMaintainer, Builder, Tester, Publisher, Gatekeeper or Deployer."
+      },
+      {
+        "@id": "v:title",
+        "@type": "rdf:Property",
+        "rdfs:label": "title",
+        "rdfs:comment": "The kind and the role in words, for people to read."
       },
       {
         "@id": "v:name",
         "@type": "rdf:Property",
         "rdfs:label": "name",
-        "rdfs:comment": "The artifact's name. It is a repository URL, a Maven purl or an image reference."
+        "rdfs:comment": "The step in words, for example Package built."
       },
       {
         "@id": "v:digest",
         "@type": "rdf:Property",
         "rdfs:label": "digest",
-        "rdfs:comment": "The artifact's digest. It is sha1:<hex> for a commit and sha256:<hex> for the other artifacts. It matches the artifact's id."
+        "rdfs:comment": "The artifact's digest. It is sha1:<hex> for a commit and sha256:<hex> for the other artifacts."
+      },
+      {
+        "@id": "v:registry",
+        "@type": "rdf:Property",
+        "rdfs:range": {
+          "@id": "rdfs:Resource"
+        },
+        "rdfs:label": "registry",
+        "rdfs:comment": "Where the artifact is kept: the repository for a commit, the package registry or the image registry, as its URL."
       },
       {
         "@id": "v:location",
         "@type": "rdf:Property",
         "rdfs:label": "location",
-        "rdfs:comment": "Where a publish step put the artifact."
-      },
-      {
-        "@id": "v:step",
-        "@type": "rdf:Property",
-        "rdfs:label": "step",
-        "rdfs:comment": "The name of the pipeline step, for example build-package."
+        "rdfs:comment": "The place of the artifact in its registry, for example the URL of a commit or the image reference with its digest."
       },
       {
         "@id": "v:inputs",
         "@type": "rdf:Property",
         "rdfs:label": "inputs",
-        "rdfs:comment": "The artifacts the subject was built from. A package's input is its commit, and an image's input is its package."
+        "rdfs:comment": "The artifacts the subject's artifact was built from. A package's input is its commit, and an image's input is its package."
       },
       {
         "@id": "v:previousCredential",
         "@type": "rdf:Property",
-        "rdfs:range": { "@id": "cred:VerifiableCredential" },
+        "rdfs:range": {
+          "@id": "cred:VerifiableCredential"
+        },
         "rdfs:label": "previous credential",
         "rdfs:comment": "The run's previous provenance credential, by id and credentialDigest."
       },
@@ -146,91 +207,149 @@
         "rdfs:comment": "sha256 of the RFC 8785 JCS canonical JSON of the previous signed credential, including its proof."
       },
       {
-        "@id": "v:pipelineRun",
+        "@id": "v:pipeline",
         "@type": "rdf:Property",
-        "rdfs:label": "pipeline run",
-        "rdfs:comment": "The GitHub Actions run attempt that did the step, identified by its URL."
+        "rdfs:label": "pipeline",
+        "rdfs:comment": "The GitHub Actions run attempt and the job that did the step."
       },
       {
         "@id": "v:repository",
         "@type": "rdf:Property",
-        "rdfs:range": { "@id": "rdfs:Resource" },
+        "rdfs:range": {
+          "@id": "rdfs:Resource"
+        },
         "rdfs:label": "repository",
         "rdfs:comment": "The repository the run belongs to, as its GitHub URL."
+      },
+      {
+        "@id": "v:attempt",
+        "@type": "rdf:Property",
+        "rdfs:label": "attempt",
+        "rdfs:comment": "The attempt number of the run, starting at 1."
+      },
+      {
+        "@id": "v:job",
+        "@type": "rdf:Property",
+        "rdfs:label": "job",
+        "rdfs:comment": "The job of the workflow that did the step, by id and name."
       },
       {
         "@id": "v:workflow",
         "@type": "rdf:Property",
         "rdfs:label": "workflow",
+        "rdfs:comment": "The workflow file the run used, by filename and digest."
+      },
+      {
+        "@id": "v:filename",
+        "@type": "rdf:Property",
+        "rdfs:label": "filename",
         "rdfs:comment": "The path of the workflow file in the repository."
       },
       {
-        "@id": "v:workflowDigest",
+        "@id": "v:test",
         "@type": "rdf:Property",
-        "rdfs:label": "workflow digest",
-        "rdfs:comment": "sha256 of the workflow file the run used."
-      },
-      {
-        "@id": "v:runId",
-        "@type": "rdf:Property",
-        "rdfs:label": "run ID",
-        "rdfs:comment": "The GitHub Actions run ID."
-      },
-      {
-        "@id": "v:runAttempt",
-        "@type": "rdf:Property",
-        "rdfs:label": "run attempt",
-        "rdfs:comment": "The attempt number of the run, starting at 1."
-      },
-      {
-        "@id": "v:sbomDigest",
-        "@type": "rdf:Property",
-        "rdfs:label": "SBOM digest",
-        "rdfs:comment": "sha256 of the software bill of materials produced with the package."
+        "rdfs:label": "test",
+        "rdfs:comment": "The report of a test step: its name, result and digest."
       },
       {
         "@id": "v:result",
         "@type": "rdf:Property",
-        "rdfs:range": { "@id": "v:Result" },
+        "rdfs:range": {
+          "@id": "v:Result"
+        },
         "rdfs:label": "result",
         "rdfs:comment": "The outcome of a test step."
       },
       {
-        "@id": "v:reportDigest",
-        "@type": "rdf:Property",
-        "rdfs:label": "report digest",
-        "rdfs:comment": "sha256 of the test report. It is the unit-test report for a package build and the test step's own report otherwise."
-      },
-      {
-        "@id": "v:registry",
-        "@type": "rdf:Property",
-        "rdfs:range": { "@id": "rdfs:Resource" },
-        "rdfs:label": "registry",
-        "rdfs:comment": "The registry a publish step published to, as its URL."
-      },
-      {
         "@id": "v:decision",
         "@type": "rdf:Property",
-        "rdfs:range": { "@id": "v:Decision" },
+        "rdfs:range": {
+          "@id": "v:Decision"
+        },
         "rdfs:label": "decision",
         "rdfs:comment": "The Gatekeeper's decision."
       },
       {
         "@id": "v:environment",
         "@type": "rdf:Property",
-        "rdfs:range": { "@id": "v:Environment" },
+        "rdfs:range": {
+          "@id": "v:Environment"
+        },
         "rdfs:label": "environment",
-        "rdfs:comment": "The environment an image is approved for or deployed to."
+        "rdfs:comment": "The environment an image is authorized for or deployed to."
       },
-      { "@id": "v:Result", "@type": "rdfs:Class", "rdfs:label": "Result", "rdfs:comment": "The values of result." },
-      { "@id": "v:Passed", "@type": "v:Result", "rdfs:label": "Passed", "rdfs:comment": "The tests passed." },
-      { "@id": "v:Failed", "@type": "v:Result", "rdfs:label": "Failed", "rdfs:comment": "The tests failed." },
-      { "@id": "v:Decision", "@type": "rdfs:Class", "rdfs:label": "Decision", "rdfs:comment": "The values of decision." },
-      { "@id": "v:Approved", "@type": "v:Decision", "rdfs:label": "Approved", "rdfs:comment": "The image may be deployed." },
-      { "@id": "v:Rejected", "@type": "v:Decision", "rdfs:label": "Rejected", "rdfs:comment": "The image must not be deployed." },
-      { "@id": "v:Environment", "@type": "rdfs:Class", "rdfs:label": "Environment", "rdfs:comment": "The values of environment." },
-      { "@id": "v:Staging", "@type": "v:Environment", "rdfs:label": "Staging", "rdfs:comment": "The staging environment." },
-      { "@id": "v:Production", "@type": "v:Environment", "rdfs:label": "Production", "rdfs:comment": "The production environment." }
+      {
+        "@id": "v:resource",
+        "@type": "rdf:Property",
+        "rdfs:label": "resource",
+        "rdfs:comment": "The Kubernetes resource that runs the image, for example Deployment/app-verified."
+      },
+      {
+        "@id": "v:deployedAt",
+        "@type": "rdf:Property",
+        "rdfs:label": "deployed at",
+        "rdfs:comment": "The time the deployment was released, as an RFC 3339 date and time."
+      },
+      {
+        "@id": "v:containerImage",
+        "@type": "rdf:Property",
+        "rdfs:label": "container image",
+        "rdfs:comment": "The image reference the resource runs."
+      },
+      {
+        "@id": "v:Result",
+        "@type": "rdfs:Class",
+        "rdfs:label": "Result",
+        "rdfs:comment": "The values of result."
+      },
+      {
+        "@id": "v:Passed",
+        "@type": "v:Result",
+        "rdfs:label": "Passed",
+        "rdfs:comment": "The tests passed."
+      },
+      {
+        "@id": "v:Failed",
+        "@type": "v:Result",
+        "rdfs:label": "Failed",
+        "rdfs:comment": "The tests failed."
+      },
+      {
+        "@id": "v:Decision",
+        "@type": "rdfs:Class",
+        "rdfs:label": "Decision",
+        "rdfs:comment": "The values of decision."
+      },
+      {
+        "@id": "v:Approved",
+        "@type": "v:Decision",
+        "rdfs:label": "Approved",
+        "rdfs:comment": "The image may be deployed."
+      },
+      {
+        "@id": "v:Rejected",
+        "@type": "v:Decision",
+        "rdfs:label": "Rejected",
+        "rdfs:comment": "The image must not be deployed."
+      },
+      {
+        "@id": "v:Environment",
+        "@type": "rdfs:Class",
+        "rdfs:label": "Environment",
+        "rdfs:comment": "The values of environment."
+      },
+      {
+        "@id": "v:Staging",
+        "@type": "v:Environment",
+        "rdfs:label": "Staging",
+        "rdfs:comment": "The staging environment."
+      },
+      {
+        "@id": "v:Production",
+        "@type": "v:Environment",
+        "rdfs:label": "Production",
+        "rdfs:comment": "The production environment."
+      }
     ]
   }
   </script>
@@ -242,122 +361,121 @@
     <a href="https://github.com/chain-of-trust-lab/contexts/tree/main/provenance/examples">signed examples</a> of each
     type.</p>
   <p>A <a href="../role/v1">role credential</a> says who may act. A provenance credential says what was done to an
-    artifact. Its subject is the artifact, and its issuer is the agent of the actor that did the step.</p>
+    artifact. Its subject holds the step, the artifact and the run, and its issuer is the agent of the actor that did
+    the step.</p>
 
   <section class="term">
     <h2 id="ProvenanceCredential">ProvenanceCredential</h2>
     <p>Class. Records one pipeline step done to one artifact. Its <code>type</code> lists
-      <code>VerifiableCredential</code>, <code>ProvenanceCredential</code> and exactly one of the step types below.
-      It is signed with <code>Ed25519Signature2018</code> by the issuer's <code>did:sov</code> DID and sent to the
-      repository agent, which holds the run's Chain of Provenance.</p>
-    <p>The subject's fields <code>id</code>, <code>type</code>, <code>name</code>, <code>digest</code>,
-      <code>step</code> and <code>pipelineRun</code> are always present. The table below gives the rest.</p>
+      <code>VerifiableCredential</code>, <code>ProvenanceCredential</code> and exactly one of the step types below,
+      which names the step. It is signed with <code>Ed25519Signature2018</code> by the issuer's <code>did:sov</code> DID
+      and sent to the repository agent, which holds the run's Chain of Provenance.</p>
+    <p>The subject's fields <code>issuerRoleCredential</code>, <code>name</code>, <code>artifact</code> and
+      <code>pipeline</code> are always present. The table below gives the rest.</p>
   </section>
 
   <h2>Step types</h2>
-  <p>Each step type has one issuer role, one artifact type and its own fields. A run's credentials follow this
-    order, each linked to the one before by <code>previousCredential</code>.</p>
+  <p>Each step type has one issuer role, one artifact type, one job of the workflow and its own artifact fields. A
+    run's credentials follow this order, each linked to the one before by <code>previousCredential</code>.</p>
   <div class="scroll">
   <table>
     <thead>
-      <tr><th>Type</th><th>Step</th><th>Issuer role</th><th>Artifact</th><th>Other fields</th></tr>
+      <tr><th>Type</th><th>Issuer role</th><th>Artifact</th><th>Job</th><th>Added fields</th></tr>
     </thead>
     <tbody>
-      <tr><td id="SourceCommittedCredential"><code>SourceCommittedCredential</code></td><td><code>commit</code></td>
-        <td>Authorized Maintainer</td><td>SourceRevision</td><td>None, and no <code>previousCredential</code></td></tr>
-      <tr><td id="PackageBuiltCredential"><code>PackageBuiltCredential</code></td><td><code>build-package</code></td>
-        <td>Builder</td><td>Package</td><td><code>inputs</code> with the commit, <code>sbomDigest</code>,
-        <code>reportDigest</code> of the unit tests</td></tr>
-      <tr><td id="PackageTestedCredential"><code>PackageTestedCredential</code></td><td><code>test-package</code></td>
-        <td>Tester</td><td>Package</td><td><code>result</code>, <code>reportDigest</code></td></tr>
-      <tr><td id="PackagePublishedCredential"><code>PackagePublishedCredential</code></td>
-        <td><code>publish-package</code></td><td>Publisher</td><td>Package</td>
-        <td><code>location</code>, <code>registry</code></td></tr>
-      <tr><td id="ImageBuiltCredential"><code>ImageBuiltCredential</code></td><td><code>build-image</code></td>
-        <td>Builder</td><td>DeployableImage</td><td><code>inputs</code> with the package</td></tr>
-      <tr><td id="ImageTestedCredential"><code>ImageTestedCredential</code></td><td><code>test-image</code></td>
-        <td>Tester</td><td>DeployableImage</td><td><code>result</code>, <code>reportDigest</code></td></tr>
-      <tr><td id="ImagePublishedCredential"><code>ImagePublishedCredential</code></td><td><code>publish-image</code></td>
-        <td>Publisher</td><td>DeployableImage</td><td><code>location</code>, <code>registry</code></td></tr>
-      <tr><td id="ImageApprovedCredential"><code>ImageApprovedCredential</code></td><td><code>approve</code></td>
-        <td>Gatekeeper</td><td>DeployableImage</td><td><code>decision</code>, <code>environment</code></td></tr>
-      <tr><td id="ImageDeployedCredential"><code>ImageDeployedCredential</code></td><td><code>deploy</code></td>
-        <td>Deployer</td><td>DeployableImage</td><td><code>environment</code></td></tr>
+      <tr><td id="SourceCommitted"><code>SourceCommitted</code></td><td>Authorized Maintainer</td><td>SourceRevision</td><td><code>attest_commit_maintainer</code></td><td><code>registry</code>, <code>location</code>. No <code>inputs</code> and no <code>previousCredential</code>.</td></tr>
+      <tr><td id="PackageBuilt"><code>PackageBuilt</code></td><td>Builder</td><td>Package</td><td><code>build_package</code></td><td><code>inputs</code> with the commit.</td></tr>
+      <tr><td id="PackageTested"><code>PackageTested</code></td><td>Tester</td><td>Package</td><td><code>test_package</code></td><td><code>test</code>.</td></tr>
+      <tr><td id="PackagePublished"><code>PackagePublished</code></td><td>Publisher</td><td>Package</td><td><code>publish_package</code></td><td><code>registry</code>, <code>location</code>.</td></tr>
+      <tr><td id="ImageBuilt"><code>ImageBuilt</code></td><td>Builder</td><td>Image</td><td><code>build_image</code></td><td><code>inputs</code> with the package.</td></tr>
+      <tr><td id="ImageTested"><code>ImageTested</code></td><td>Tester</td><td>Image</td><td><code>test_image</code></td><td><code>test</code>.</td></tr>
+      <tr><td id="ImagePublished"><code>ImagePublished</code></td><td>Publisher</td><td>Image</td><td><code>publish_image</code></td><td><code>registry</code>, <code>location</code>.</td></tr>
+      <tr><td id="DeploymentAuthorized"><code>DeploymentAuthorized</code></td><td>Gatekeeper</td><td>Image</td><td><code>authorize_deployment_gatekeeper</code></td><td><code>registry</code>, <code>location</code>, <code>decision</code>, <code>environment</code>.</td></tr>
+      <tr><td id="DeploymentReleased"><code>DeploymentReleased</code></td><td>Deployer</td><td>Image</td><td><code>deploy_image</code></td><td><code>registry</code>, <code>location</code>, <code>decision</code>, <code>environment</code>, <code>resource</code>, <code>deployedAt</code>, <code>containerImage</code>.</td></tr>
     </tbody>
   </table>
   </div>
 
   <h2>Artifact types</h2>
-  <p>The value of <code>credentialSubject.type</code> and of each <code>inputs</code> item's <code>type</code>.</p>
+  <p>The value of <code>artifact.type</code> and of each <code>inputs</code> item's <code>type</code>.</p>
   <dl>
     <dt id="SourceRevision"><code>SourceRevision</code></dt>
-    <dd>A git commit. Its <code>id</code> is <code>urn:git:sha1:&lt;commit&gt;</code>, its <code>digest</code> is
-      <code>sha1:&lt;commit&gt;</code>, and its <code>name</code> is the repository URL.</dd>
+    <dd>A git commit. Its <code>id</code> is <code>urn:git:sha1:&lt;commit&gt;</code> and its <code>digest</code> is
+      <code>sha1:&lt;commit&gt;</code>.</dd>
     <dt id="Package"><code>Package</code></dt>
-    <dd>A built package. Its <code>id</code> is <code>urn:sha256:&lt;digest&gt;</code>, its <code>digest</code> is
-      <code>sha256:&lt;digest&gt;</code>, and its <code>name</code> is its Maven purl.</dd>
-    <dt id="DeployableImage"><code>DeployableImage</code></dt>
-    <dd>A container image. Its <code>id</code> is <code>urn:sha256:&lt;digest&gt;</code>, its <code>digest</code> is
-      <code>sha256:&lt;digest&gt;</code>, and its <code>name</code> is its image reference.</dd>
+    <dd>A built package. Its <code>id</code> is its Maven purl and its <code>digest</code> is
+      <code>sha256:&lt;digest&gt;</code>.</dd>
+    <dt id="Image"><code>Image</code></dt>
+    <dd>A container image. Its <code>id</code> is its image reference and its <code>digest</code> is
+      <code>sha256:&lt;digest&gt;</code>.</dd>
+  </dl>
+
+  <h2>Subject properties</h2>
+  <dl>
+    <dt id="issuerRoleCredential"><code>issuerRoleCredential</code></dt>
+    <dd>The actor that issued the credential: its <code id="Human">type</code> is <code>Human</code> (the Authorized
+      Maintainer and the Gatekeeper) or <code id="Service">Service</code> (the stages), its <code id="role">role</code>
+      is one of <code>AuthorizedMaintainer</code>, <code>Builder</code>, <code>Tester</code>, <code>Publisher</code>,
+      <code>Gatekeeper</code> and <code>Deployer</code>, and its <code id="title">title</code> says both in words.</dd>
+    <dt id="name"><code>name</code></dt>
+    <dd>The step in words, for example <code>Package built</code>.</dd>
+    <dt id="artifact"><code>artifact</code></dt>
+    <dd>The artifact the step acted on. Each step adds its own evidence to it, as the table above shows.</dd>
+    <dt id="inputs"><code>inputs</code></dt>
+    <dd>The artifacts the subject's artifact was built from, each exactly the artifact of the credential before. A
+      package's input is its commit, and an image's input is its package.</dd>
+    <dt id="previousCredential"><code>previousCredential</code></dt>
+    <dd>The run's previous provenance credential, given by its <code>id</code> and <code>credentialDigest</code>. Only
+      <code>SourceCommitted</code> has none.</dd>
+    <dt id="credentialDigest"><code>credentialDigest</code></dt>
+    <dd><code>sha256:</code> followed by the sha256 of the <a href="https://www.rfc-editor.org/rfc/rfc8785">RFC 8785</a>
+      JCS canonical JSON of the previous signed credential, including its proof.</dd>
   </dl>
 
   <h2>Artifact properties</h2>
   <dl>
-    <dt id="name"><code>name</code></dt>
-    <dd>The artifact's name. It is a repository URL, a Maven purl or an image reference.</dd>
     <dt id="digest"><code>digest</code></dt>
-    <dd>The artifact's digest. It is <code>sha1:&lt;hex&gt;</code> for a commit and <code>sha256:&lt;hex&gt;</code>
-      for the other artifacts. It must match the artifact's <code>id</code>.</dd>
-    <dt id="location"><code>location</code></dt>
-    <dd>Where a publish step put the artifact.</dd>
-    <dt id="inputs"><code>inputs</code></dt>
-    <dd>The artifacts the subject was built from, each with <code>id</code>, <code>type</code>, <code>name</code>
-      and <code>digest</code>. A package's input is its commit, and an image's input is its package.</dd>
-  </dl>
-
-  <h2>Run properties</h2>
-  <dl>
-    <dt id="step"><code>step</code></dt>
-    <dd>The name of the pipeline step, as in the table above.</dd>
-    <dt id="previousCredential"><code>previousCredential</code></dt>
-    <dd>The run's previous provenance credential, given by its <code>id</code> and <code>credentialDigest</code>. Only
-      <code>SourceCommittedCredential</code> has none.</dd>
-    <dt id="credentialDigest"><code>credentialDigest</code></dt>
-    <dd><code>sha256:</code> followed by the sha256 of the <a href="https://www.rfc-editor.org/rfc/rfc8785">RFC 8785</a>
-      JCS canonical JSON of the previous signed credential, including its proof.</dd>
-    <dt id="pipelineRun"><code>pipelineRun</code></dt>
-    <dd>The run attempt that did the step. <code>id</code> is the attempt's URL,
-      <code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/actions/runs/&lt;runId&gt;/attempts/&lt;runAttempt&gt;</code>.</dd>
-    <dt id="repository"><code>repository</code></dt>
-    <dd>The repository of the run, as its GitHub URL. It matches the <code>scope</code> of the role credential the
-      repository issued to the issuer.</dd>
-    <dt id="workflow"><code>workflow</code></dt>
-    <dd>The path of the workflow file, for example <code>.github/workflows/chain.yml</code>.</dd>
-    <dt id="workflowDigest"><code>workflowDigest</code></dt>
-    <dd><code>sha256:&lt;hex&gt;</code> of the workflow file the run used.</dd>
-    <dt id="runId"><code>runId</code></dt>
-    <dd>The GitHub Actions run ID, as a string.</dd>
-    <dt id="runAttempt"><code>runAttempt</code></dt>
-    <dd>The attempt number, as a string, starting at <code>1</code>.</dd>
-  </dl>
-
-  <h2>Step properties</h2>
-  <dl>
-    <dt id="sbomDigest"><code>sbomDigest</code></dt>
-    <dd><code>sha256:&lt;hex&gt;</code> of the software bill of materials produced with the package.</dd>
-    <dt id="result"><code>result</code></dt>
-    <dd>The outcome of a test step: <code id="Passed">Passed</code> or <code id="Failed">Failed</code>.</dd>
-    <dt id="reportDigest"><code>reportDigest</code></dt>
-    <dd><code>sha256:&lt;hex&gt;</code> of the test report. For <code>PackageBuiltCredential</code> it is the
-      unit-test report, because that step compiles, runs the unit tests and packages. For the tested credentials it is
-      the step's own report.</dd>
+    <dd>The artifact's digest: <code>sha1:&lt;hex&gt;</code> for a commit and <code>sha256:&lt;hex&gt;</code> for the
+      other artifacts.</dd>
     <dt id="registry"><code>registry</code></dt>
-    <dd>The registry a publish step published to, as its URL, for example <code>https://ghcr.io</code>.</dd>
+    <dd>Where the artifact is kept, as a URL: the repository for a commit, the package registry or the image registry,
+      for example <code>https://ghcr.io</code>.</dd>
+    <dt id="location"><code>location</code></dt>
+    <dd>The place of the artifact in its registry, for example the URL of the commit or the image reference with its
+      digest.</dd>
+    <dt id="test"><code>test</code></dt>
+    <dd>The report of a test step: its <code>name</code>, its <code id="result">result</code>
+      (<code id="Passed">Passed</code> or <code id="Failed">Failed</code>) and the sha256 <code>digest</code> of the
+      report.</dd>
     <dt id="decision"><code>decision</code></dt>
     <dd>The Gatekeeper's decision: <code id="Approved">Approved</code> or <code id="Rejected">Rejected</code>.</dd>
     <dt id="environment"><code>environment</code></dt>
-    <dd>The environment an image is approved for or deployed to: <code id="Staging">Staging</code> or
+    <dd>The environment the image is authorized for or deployed to: <code id="Staging">Staging</code> or
       <code id="Production">Production</code>.</dd>
+    <dt id="resource"><code>resource</code></dt>
+    <dd>The Kubernetes resource that runs the image, for example <code>Deployment/app-verified</code>.</dd>
+    <dt id="deployedAt"><code>deployedAt</code></dt>
+    <dd>The time the deployment was released, as an RFC 3339 date and time.</dd>
+    <dt id="containerImage"><code>containerImage</code></dt>
+    <dd>The image reference the resource runs.</dd>
+  </dl>
+
+  <h2>Pipeline properties</h2>
+  <dl>
+    <dt id="pipeline"><code>pipeline</code></dt>
+    <dd>The run attempt and the job that did the step. <code>id</code> is the run id, <code>location</code> is the URL
+      of the attempt,
+      <code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/actions/runs/&lt;id&gt;/attempts/&lt;attempt&gt;</code>, and
+      <code>attempt</code> is the attempt number, starting at <code id="attempt">1</code>.</dd>
+    <dt id="repository"><code>repository</code></dt>
+    <dd>The repository of the run, as its GitHub URL. It matches the <code>scope</code> of the role credential the
+      repository issued to the issuer.</dd>
+    <dt id="job"><code>job</code></dt>
+    <dd>The job of the workflow that did the step, by its <code>id</code> in the workflow file and its
+      <code>name</code>.</dd>
+    <dt id="workflow"><code>workflow</code></dt>
+    <dd>The workflow file the run used: its <code id="filename">filename</code>, for example
+      <code>.github/workflows/pipeline.yml</code>, and the sha256 <code>digest</code> of the file.</dd>
   </dl>
 
   <h2 id="checks">What the verifier checks</h2>
@@ -365,9 +483,15 @@
     to its type. The verifier checks what the schema cannot:</p>
   <ul>
     <li>The issuer holds the step's issuer role in two <a href="../role/v1#issuers">role credentials</a>, one from the
-      organization and one from the repository, whose <code>scope</code> equals <code>pipelineRun.repository</code>.</li>
-    <li><code>id</code> and <code>digest</code> name the same artifact, and <code>inputs</code> and
-      <code>previousCredential</code> point to credentials of the same run.</li>
+      organization and one from the repository, whose <code>scope</code> equals <code>pipeline.repository</code>.</li>
+    <li>The artifact keeps its <code>id</code>, <code>type</code> and <code>digest</code> from one credential to the
+      next, except in the two build steps, where <code>inputs</code> is exactly the artifact of the credential before.
+      From <code>PackagePublished</code> and <code>ImagePublished</code> on, <code>registry</code> and
+      <code>location</code> are carried forward unchanged, and so are <code>decision</code> and
+      <code>environment</code> from <code>DeploymentAuthorized</code> on. The <code>test</code> block belongs to its
+      own step and is not carried.</li>
+    <li>Every credential of a run names the same repository, run, attempt and workflow, and differs only in its
+      <code>job</code>.</li>
     <li>The signature and the <code>credentialDigest</code> links are valid, and the steps are in order.</li>
   </ul>
   <p>ACA-Py does not check the JSON Schema either, so the verifier must check it.</p>

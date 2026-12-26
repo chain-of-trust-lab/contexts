@@ -63,7 +63,7 @@
         "@id": "v:Gatekeeper",
         "@type": "v:Role",
         "rdfs:label": "Gatekeeper",
-        "rdfs:comment": "A person who gives the release approval for a published image. Issues Image approved credentials."
+        "rdfs:comment": "A person who authorizes the deployment of a published image. Issues Deployment authorized credentials."
       },
       {
         "@id": "v:Builder",
@@ -87,7 +87,7 @@
         "@id": "v:Deployer",
         "@type": "v:Role",
         "rdfs:label": "Deployer",
-        "rdfs:comment": "The deploy stage. Verifies the Verifiable identity chain before it deploys. Issues Image deployed credentials."
+        "rdfs:comment": "The deploy stage. Verifies the Verifiable identity chain before it releases the deployment. Issues Deployment released credentials."
       },
       {
         "@id": "v:ReleaseCustodian",
@@ -149,7 +149,7 @@
     <dt id="AuthorizedMaintainer"><code>AuthorizedMaintainer</code>: Authorized Maintainer</dt>
     <dd>A person allowed to commit to the repository. Issues Source committed credentials.</dd>
     <dt id="Gatekeeper"><code>Gatekeeper</code>: Gatekeeper</dt>
-    <dd>A person who gives the release approval for a published image. Issues Image approved credentials.</dd>
+    <dd>A person who authorizes the deployment of a published image. Issues Deployment authorized credentials.</dd>
     <dt id="Builder"><code>Builder</code>: Builder</dt>
     <dd>The build stage. Issues Package built and Image built credentials.</dd>
     <dt id="Tester"><code>Tester</code>: Tester</dt>
@@ -157,7 +157,7 @@
     <dt id="Publisher"><code>Publisher</code>: Publisher</dt>
     <dd>The publish stage. Publishes the package and the image, and issues the published credentials.</dd>
     <dt id="Deployer"><code>Deployer</code>: Deployer</dt>
-    <dd>The deploy stage. Verifies the Verifiable identity chain before it deploys. Issues Image deployed credentials.</dd>
+    <dd>The deploy stage. Verifies the Verifiable identity chain before it releases the deployment. Issues Deployment released credentials.</dd>
     <dt id="ReleaseCustodian"><code>ReleaseCustodian</code>: Release Custodian</dt>
     <dd>Held by the repository. Collects the provenance credentials of each run and presents them to verifiers by role.</dd>
   </dl>
