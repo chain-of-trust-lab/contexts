@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --text: black;
   --bg: white;
   --heading-text: #005a9c;
@@ -8,6 +8,19 @@
   --a-visited-underline: #bbb;
   --a-active-text: #c00;
   --term-border: darkgrey;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #ddd;
+    --bg: #121212;
+    --heading-text: #8ccbf2;
+    --a-normal-text: #6db3f2;
+    --a-normal-underline: #8a8a8a;
+    --a-visited-underline: #555;
+    --a-active-text: #ff6b6b;
+    --term-border: #444;
+  }
 }
 
 body {
