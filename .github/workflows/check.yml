@@ -1,0 +1,29 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Schema and examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: The schema is what the generator writes
+        run: |
+          python3 tools/gen-schema.py
+          git diff --exit-code provenance/v1.schema.json
+
+      - name: The examples are as expected
+        run: |
+          python3 -m pip install --quiet jsonschema==4.26.0
+          python3 tools/check-examples.py
