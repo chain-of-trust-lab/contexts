@@ -76,5 +76,15 @@ The artifacts are these:
   [provenance](https://chain-of-trust-lab.github.io/contexts/provenance/v1.schema.json). Every signature verifies with
   the JSON-LD code of ACA-Py 1.6.2.
 
+## A rejected commit
+
+[`rejected/01-reject.json`](rejected/01-reject.json) is a SourceRejected credential, the only credential of a run whose
+commit the maintainer rejected. It is not part of the run above and is not signed.
+
+## A rejected commit
+
+[`rejected/01-reject.json`](rejected/01-reject.json) is a SourceRejected credential, the only credential of a run whose
+commit the maintainer rejected. It is not part of the run above and is not signed.
+
 The invalid provenance credentials that the schema rejects are in
 [`../provenance/examples/invalid`](../provenance/examples/invalid).

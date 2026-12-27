@@ -2,9 +2,10 @@
 import pathlib
 import json
 BASE="https://chain-of-trust-lab.github.io/contexts/provenance/v1"
-OPT=["registry","location","test","decision","environment","resource","deployedAt","containerImage"]
+OPT=["registry","location","reason","test","decision","environment","resource","deployedAt","containerImage"]
 S=[ # subject type, name, issuer kind, role, title role, job id, job name, artifact type, required artifact fields, input type
  ("SourceCommitted","Source committed","Human","AuthorizedMaintainer","Authorized Maintainer","attest_commit_maintainer","Attest commit by maintainer","SourceRevision",["registry","location"],None),
+ ("SourceRejected","Source rejected","Human","AuthorizedMaintainer","Authorized Maintainer","attest_commit_maintainer","Attest commit by maintainer","SourceRevision",["registry","location","reason"],None),
  ("PackageBuilt","Package built","Service","Builder","Builder","build_package","Build package","Package",[],"SourceRevision"),
  ("PackageTested","Package tested","Service","Tester","Tester","test_package","Test package","Package",["test"],None),
  ("PackagePublished","Package published","Service","Publisher","Publisher","publish_package","Publish package","Package",["registry","location"],None),
@@ -15,8 +16,9 @@ S=[ # subject type, name, issuer kind, role, title role, job id, job name, artif
  ("DeploymentReleased","Deployment released","Service","Deployer","Deployer","deploy_image","Deploy image","Image",["registry","location","decision","environment","resource","deployedAt","containerImage"],None),
 ]
 def forbid(names): return {"anyOf":[{"required":[n]} for n in names]}
+FIRST=("SourceCommitted","SourceRejected")
 allof=[]
-for i,(t,name,kind,role,trole,jid,jname,at,req,inp) in enumerate(S):
+for (t,name,kind,role,trole,jid,jname,at,req,inp) in S:
     subj={"properties":{
         "name":{"const":name},
         "issuerRoleCredential":{"properties":{"type":{"const":kind},"role":{"const":role},"title":{"const":f"{kind} - {trole}"}}},
@@ -28,7 +30,7 @@ for i,(t,name,kind,role,trole,jid,jname,at,req,inp) in enumerate(S):
         subj["required"]+=["inputs"]
     else:
         subj["not"]={"required":["inputs"]}
-    if i>0: subj["required"].append("previousCredential")
+    if t not in FIRST: subj["required"].append("previousCredential")
     else: subj["not"]={"anyOf":[{"required":["inputs"]},{"required":["previousCredential"]}]}
     allof.append({"if":{"$ref":"#/$defs/isType","properties":{"type":{"contains":{"const":t}}}},"then":{"properties":{"credentialSubject":subj}}})
 schema={
@@ -88,6 +90,7 @@ schema={
     "digest":{"$ref":"#/$defs/digest"},
     "registry":{"description":"Where the artifact is kept: the repository, or the package or image registry.","type":"string","pattern":"^https://[A-Za-z0-9.-]+(/[A-Za-z0-9_.-]+)*$"},
     "location":{"description":"The place of the artifact in its registry.","type":"string","minLength":1},
+    "reason":{"description":"Why the maintainer rejected the commit.","type":"string","minLength":1},
     "test":{"type":"object","required":["name","result","digest"],"additionalProperties":False,"properties":{
       "name":{"type":"string","minLength":1},"result":{"enum":["Passed","Failed"]},"digest":{"$ref":"#/$defs/sha256"}}},
     "decision":{"enum":["Approved","Rejected"]},

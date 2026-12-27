@@ -21,7 +21,7 @@
           "@id": "cred:VerifiableCredential"
         },
         "rdfs:label": "Provenance credential",
-        "rdfs:comment": "Records one pipeline step done to one artifact, linked to the run's previous credential. Every provenance credential also has one of the nine step types."
+        "rdfs:comment": "Records one pipeline step done to one artifact, linked to the run's previous credential. Every provenance credential also has one of the ten step types."
       },
       {
         "@id": "v:SourceCommitted",
@@ -31,6 +31,15 @@
         },
         "rdfs:label": "Source committed",
         "rdfs:comment": "An Authorized Maintainer committed the source revision. The first credential of a run."
+      },
+      {
+        "@id": "v:SourceRejected",
+        "@type": "rdfs:Class",
+        "rdfs:subClassOf": {
+          "@id": "v:ProvenanceCredential"
+        },
+        "rdfs:label": "Source rejected",
+        "rdfs:comment": "An Authorized Maintainer rejected the source revision. The only credential of its run."
       },
       {
         "@id": "v:PackageBuilt",
@@ -279,6 +288,12 @@
         "rdfs:comment": "The environment an image is authorized for or deployed to."
       },
       {
+        "@id": "v:reason",
+        "@type": "rdf:Property",
+        "rdfs:label": "reason",
+        "rdfs:comment": "Why the maintainer rejected the commit."
+      },
+      {
         "@id": "v:resource",
         "@type": "rdf:Property",
         "rdfs:label": "resource",
@@ -376,7 +391,9 @@
 
   <h2>Step types</h2>
   <p>Each step type has one issuer role, one artifact type, one job of the workflow and its own artifact fields. A
-    run's credentials follow this order, each linked to the one before by <code>previousCredential</code>.</p>
+    run's credentials follow this order, each linked to the one before by <code>previousCredential</code>. A run starts with <code>SourceCommitted</code> or
+    <code>SourceRejected</code>, and nothing follows <code>SourceRejected</code>. A rejection is permanent for its commit,
+    and a commit that was attested cannot be rejected.</p>
   <div class="scroll">
   <table>
     <thead>
@@ -384,6 +401,7 @@
     </thead>
     <tbody>
       <tr><td id="SourceCommitted"><code>SourceCommitted</code></td><td>Authorized Maintainer</td><td>SourceRevision</td><td><code>attest_commit_maintainer</code></td><td><code>registry</code>, <code>location</code>. No <code>inputs</code> and no <code>previousCredential</code>.</td></tr>
+      <tr><td id="SourceRejected"><code>SourceRejected</code></td><td>Authorized Maintainer</td><td>SourceRevision</td><td><code>attest_commit_maintainer</code></td><td><code>registry</code>, <code>location</code>, <code>reason</code>. No <code>inputs</code> and no <code>previousCredential</code>.</td></tr>
       <tr><td id="PackageBuilt"><code>PackageBuilt</code></td><td>Builder</td><td>Package</td><td><code>build_package</code></td><td><code>inputs</code> with the commit.</td></tr>
       <tr><td id="PackageTested"><code>PackageTested</code></td><td>Tester</td><td>Package</td><td><code>test_package</code></td><td><code>test</code>.</td></tr>
       <tr><td id="PackagePublished"><code>PackagePublished</code></td><td>Publisher</td><td>Package</td><td><code>publish_package</code></td><td><code>registry</code>, <code>location</code>.</td></tr>
@@ -426,7 +444,7 @@
       package's input is its commit, and an image's input is its package.</dd>
     <dt id="previousCredential"><code>previousCredential</code></dt>
     <dd>The run's previous provenance credential, given by its <code>id</code> and <code>credentialDigest</code>. Only
-      <code>SourceCommitted</code> has none.</dd>
+      <code>SourceCommitted</code> and <code>SourceRejected</code> have none.</dd>
     <dt id="credentialDigest"><code>credentialDigest</code></dt>
     <dd><code>sha256:</code> followed by the sha256 of the <a href="https://www.rfc-editor.org/rfc/rfc8785">RFC 8785</a>
       JCS canonical JSON of the previous signed credential, including its proof.</dd>
@@ -452,6 +470,8 @@
     <dt id="environment"><code>environment</code></dt>
     <dd>The environment the image is authorized for or deployed to: <code id="Staging">Staging</code> or
       <code id="Production">Production</code>.</dd>
+    <dt id="reason"><code>reason</code></dt>
+    <dd>Why the maintainer rejected the commit.</dd>
     <dt id="resource"><code>resource</code></dt>
     <dd>The Kubernetes resource that runs the image, for example <code>Deployment/app-verified</code>.</dd>
     <dt id="deployedAt"><code>deployedAt</code></dt>

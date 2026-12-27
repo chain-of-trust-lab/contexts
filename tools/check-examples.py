@@ -29,6 +29,12 @@ for name in sorted(glob.glob(str(root / "examples/provenance/*.json"))):
     chain.append(credential)
     for error in provenance.iter_errors(credential):
         failures.append(f"{name}: {error.message[:100]}")
+for name in sorted(glob.glob(str(root / "examples/rejected/*.json"))):
+    for error in provenance.iter_errors(json.loads(pathlib.Path(name).read_text())):
+        failures.append(f"{name}: {error.message[:100]}")
+for name in sorted(glob.glob(str(root / "examples/rejected/*.json"))):
+    for error in provenance.iter_errors(json.loads(pathlib.Path(name).read_text())):
+        failures.append(f"{name}: {error.message[:100]}")
 for name in sorted(glob.glob(str(root / "examples/role/*/*.json"))):
     for error in role.iter_errors(json.loads(pathlib.Path(name).read_text())):
         failures.append(f"{name}: {error.message[:100]}")
